@@ -1,0 +1,31 @@
+# Configuration des contrôleurs standards (hors API et admin)
+app_controllers:
+    resource: 
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+    prefix: /
+    # Exclure les contrôleurs d'API, d'admin et de sécurité qui ont leur propre configuration
+    exclude: 
+        - ../src/Controller/Api/
+        - ../src/Controller/Admin/
+        - ../src/Controller/SecurityController.php
+
+app_access_denied:
+    path: /access-denied
+    controller: App\Controller\SecurityController::accessDenied
+    methods: [GET]
+
+# Configuration des routes d'API
+api_login:
+    path: /api/login
+    controller: App\Controller\Api\AuthController::login
+    methods: [POST]
+
+api_register:
+    path: /api/auth/register
+    controller: App\Controller\Api\AuthController::register
+    methods: [POST]
+
+# Les routes d'administration sont configurées dans config/routes/admin.yaml
+# Les routes d'API Platform sont configurées dans config/routes/api_platform.yaml

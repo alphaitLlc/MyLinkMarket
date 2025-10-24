@@ -1,0 +1,31 @@
+# config/packages/easy_admin.yaml
+easy_admin:
+    # Configuration des formats de date et d'heure
+    formats:
+        date: 'Y-m-d'
+        time: 'H:i:s'
+        datetime: 'Y-m-d H:i:s'
+    
+    # Configuration du contrôleur de tableau de bord
+    dashboard_controller: App\Controller\Admin\DashboardController::index
+    
+    # Configuration de la sécurité
+    security:
+        # Activer le changement d'utilisateur
+        enable_switch_user: true
+        # Propriété contenant les rôles de l'utilisateur
+        permission_property: 'roles'
+        # Configuration de l'utilisateur
+        user:
+            class: App\Entity\User
+            username_property: 'email'
+            roles_property: 'roles'
+    
+    # Activer la découverte automatique des contrôleurs CRUD
+    discovery:
+        enabled: true
+        pattern: '%kernel.project_dir%/src/Controller/Admin/*CrudController.php'
+
+    # Configuration des téléchargements de fichiers
+    uploads_dir: 'public/uploads'
+    uploads_path: '%kernel.project_dir%/public/uploads'

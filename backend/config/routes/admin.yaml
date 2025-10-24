@@ -1,0 +1,15 @@
+# Configuration des routes d'administration
+admin_dashboard:
+    resource: '../../src/Controller/Admin/DashboardController.php'
+    type: attribute
+    prefix: /admin
+    name_prefix: 'admin_'
+
+# Configuration des contrôleurs CRUD EasyAdmin
+admin_crud:
+    resource: '../../src/Controller/Admin/'
+    type: attribute
+    prefix: /admin
+    name_prefix: 'admin_'
+    exclude: 
+        - '../../src/Controller/Admin/DashboardController.php'

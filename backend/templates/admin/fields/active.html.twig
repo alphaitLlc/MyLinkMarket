@@ -1,0 +1,32 @@
+{% set val = field.value is defined ? field.value : (value is defined ? value : null) %}
+{% if val is same as(true) %}
+    <span class="badge bg-success">
+        <i class="fas fa-check-circle"></i> Actif
+    </span>
+{% elseif val is same as(false) %}
+    <span class="badge bg-danger">
+        <i class="fas fa-times-circle"></i> Inactif
+    </span>
+{% else %}
+    <span class="text-muted">Non défini</span>
+{% endif %}
+
+<style>
+.badge {
+    padding: 0.4em 0.65em;
+    font-size: 0.75em;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.bg-success {
+    background-color: rgba(10, 207, 151, 0.18) !important;
+    color: #0acf97 !important;
+}
+.bg-danger {
+    background-color: rgba(250, 92, 124, 0.18) !important;
+    color: #fa5c7c !important;
+}
+</style>

@@ -1,0 +1,124 @@
+{% if field.value is not empty %}
+    <div class="order-items">
+        <h5>Articles ({{ field.value|length }})</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Produit</th>
+                        <th class="text-center">Prix unitaire</th>
+                        <th class="text-center">Quantité</th>
+                        <th class="text-right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in field.value %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if item.product and item.product.image %}
+                                        <img src="{{ asset('uploads/products/' ~ item.product.image) }}" 
+                                             alt="{{ item.product.name }}" 
+                                             class="img-thumbnail mr-3" 
+                                             style="width: 50px; height: 50px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="img-thumbnail mr-3 d-flex align-items-center justify-content-center" 
+                                             style="width: 50px; height: 50px; background: #f8f9fa;">
+                                            <i class="fas fa-box-open text-muted"></i>
+                                        </div>
+                                    {% endif %}
+                                    <div>
+                                        <strong>{{ item.productName }}</strong>
+                                        {% if item.productVariantName %}
+                                            <br>
+                                            <small class="text-muted">
+                                                Variante: {{ item.productVariantName }}
+                                            </small>
+                                        {% endif %}
+                                        {% if item.sku %}
+                                            <br>
+                                            <small class="text-muted">
+                                                Réf: {{ item.sku }}
+                                            </small>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                {{ item.unitPrice|number_format(2, ',', ' ') }} €
+                            </td>
+                            <td class="text-center">
+                                {{ item.quantity }}
+                            </td>
+                            <td class="text-right">
+                                <strong>{{ item.total|number_format(2, ',', ' ') }} €</strong>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-right"><strong>Sous-total:</strong></td>
+                        <td class="text-right">{{ entity.subtotal|number_format(2, ',', ' ') }} €</td>
+                    </tr>
+                    {% if entity.shippingCost > 0 %}
+                        <tr>
+                            <td colspan="3" class="text-right"><strong>Frais de livraison:</strong></td>
+                            <td class="text-right">{{ entity.shippingCost|number_format(2, ',', ' ') }} €</td>
+                        </tr>
+                    {% endif %}
+                    {% if entity.taxAmount > 0 %}
+                        <tr>
+                            <td colspan="3" class="text-right"><strong>TVA ({{ entity.taxRate ?? 20 }}%):</strong></td>
+                            <td class="text-right">{{ entity.taxAmount|number_format(2, ',', ' ') }} €</td>
+                        </tr>
+                    {% endif %}
+                    <tr class="table-active">
+                        <td colspan="3" class="text-right"><strong>Total:</strong></td>
+                        <td class="text-right"><strong>{{ entity.total|number_format(2, ',', ' ') }} €</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> Aucun article dans cette commande.
+    </div>
+{% endif %}
+
+<style>
+    .order-items {
+        margin-top: 1.5rem;
+    }
+    .order-items h5 {
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #e9ecef;
+        color: #333;
+        font-weight: 600;
+    }
+    .table {
+        font-size: 0.9rem;
+    }
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+    .table td {
+        vertical-align: middle;
+    }
+    .table tfoot td {
+        border-top: 2px solid #dee2e6;
+    }
+    .table tfoot tr:last-child td {
+        border-top: 3px solid #dee2e6;
+        font-size: 1.1rem;
+    }
+    .alert {
+        margin-bottom: 0;
+    }
+</style>

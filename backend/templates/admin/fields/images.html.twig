@@ -1,0 +1,56 @@
+{% extends '@EasyAdmin/crud/form_theme.html.twig' %}
+
+{% block _product_images_widget %}
+    <div class="form-widget">
+        <div class="ea-form-collection-items">
+            {% for child in form.children %}
+                {{ form_row(child, { label: false }) }}
+            {% endfor %}
+        </div>
+
+        <div class="mt-3">
+            <button type="button" 
+                    class="btn btn-secondary" 
+                    data-collection-add-item
+                    data-collection-item-holder-class="ea-form-collection-items">
+                <i class="fa fa-plus"></i> Ajouter une image
+            </button>
+        </div>
+    </div>
+{% endblock %}
+
+{% block _product_images_entry_widget %}
+    <div class="field-collection-item" data-collection-item>
+        <div class="row">
+            <div class="col-10">
+                <div class="form-group">
+                    {{ form_label(form.url, 'URL de l\'image') }}
+                    {{ form_widget(form.url, {
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'https://exemple.com/image.jpg'
+                        }
+                    }) }}
+                </div>
+                <div class="form-group mt-3">
+                    {{ form_label(form.alt, 'Texte alternatif') }}
+                    {{ form_widget(form.alt, {
+                        attr: {
+                            class: 'form-control',
+                            placeholder: 'Description de l\'image pour le référencement'
+                        }
+                    }) }}
+                </div>
+            </div>
+            <div class="col-2 d-flex align-items-center">
+                <button type="button" 
+                        class="btn btn-danger" 
+                        data-collection-delete-item
+                        data-collection-item-holder=".field-collection-item">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </div>
+        </div>
+        <hr class="my-4">
+    </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <div style="padding:2rem; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;">
+        <h1>Bienvenue 👋</h1>
+        <p>Ceci est la page d'accueil par défaut du backend. La route <code>app_home</code> est utilisée par certaines fonctionnalités (partage social, impersonation).</p>
+        <ul>
+            <li><a href="{{ path('admin_dashboard') }}">Accéder à l'admin</a></li>
+        </ul>
+    </div>
+{% endblock %}

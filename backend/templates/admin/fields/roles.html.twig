@@ -1,0 +1,43 @@
+{% set val = field.value is defined ? field.value : (value is defined ? value : null) %}
+{% if val is iterable and val|length > 0 %}
+    <div class="d-flex flex-wrap gap-1">
+        {% for role in val %}
+            {% set roleName = role|replace({'ROLE_': ''})|lower|capitalize %}
+            {% set roleClass = role == 'ROLE_ADMIN' ? 'danger' : 
+                             (role == 'ROLE_SUPPLIER' ? 'warning' : 'info') %}
+            
+            <span class="badge bg-{{ roleClass }}" style="font-size: 0.8em;">
+                {{ roleName }}
+            </span>
+        {% endfor %}
+    </div>
+{% else %}
+    <span class="badge bg-secondary">Aucun rôle</span>
+{% endif %}
+
+<style>
+.badge {
+    padding: 0.4em 0.65em;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.bg-danger {
+    background-color: rgba(250, 92, 124, 0.18) !important;
+    color: #fa5c7c !important;
+}
+.bg-warning {
+    background-color: rgba(255, 184, 34, 0.18) !important;
+    color: #ffb822 !important;
+}
+.bg-info {
+    background-color: rgba(57, 175, 209, 0.18) !important;
+    color: #39afd1 !important;
+}
+.bg-secondary {
+    background-color: #e9ecef !important;
+    color: #495057 !important;
+}
+</style>

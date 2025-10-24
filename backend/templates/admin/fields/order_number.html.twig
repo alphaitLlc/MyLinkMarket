@@ -1,0 +1,14 @@
+<a href="{{ ea_url().setController('App\\Controller\\Admin\\OrderCrudController').setAction('detail').setEntityId(item.id) }}">
+    <strong>#{{ value }}</strong>
+</a>
+
+<style>
+    a {
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>

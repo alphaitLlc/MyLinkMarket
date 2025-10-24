@@ -1,0 +1,56 @@
+{% set val = field.value is defined ? field.value : (value is defined ? value : null) %}
+{% if val is not null %}
+    <div class="address-card">
+        <div class="address-header">
+            <strong>{{ field.label }}</strong>
+            {% if val.isDefault %}
+                <span class="badge badge-success ml-2">Par défaut</span>
+            {% endif %}
+        </div>
+        <div class="address-body">
+            <div>{{ val.fullName }}</div>
+            <div>{{ val.street }}</div>
+            <div>
+                {{ val.postalCode }} {{ val.city }}
+            </div>
+            <div>{{ val.country|country_name }}</div>
+            {% if val.phone %}
+                <div class="mt-2">
+                    <i class="fas fa-phone-alt mr-2"></i> {{ val.phone }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% else %}
+    <div class="text-muted">
+        <i class="fas fa-exclamation-circle"></i> Aucune adresse renseignée
+    </div>
+{% endif %}
+
+<style>
+    .address-card {
+        border: 1px solid #e9ecef;
+        border-radius: 0.25rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background-color: #f8f9fa;
+    }
+    .address-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+    .address-body {
+        line-height: 1.6;
+    }
+    .badge {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.25rem 0.5rem;
+    }
+    .text-muted {
+        color: #6c757d !important;
+    }
+</style>

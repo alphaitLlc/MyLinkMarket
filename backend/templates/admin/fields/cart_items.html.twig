@@ -1,0 +1,90 @@
+{% if field.value is not empty %}
+    <div class="cart-items">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Variante</th>
+                    <th class="text-right">Quantité</th>
+                    <th class="text-right">Prix unitaire</th>
+                    <th class="text-right">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in field.value %}
+                    <tr>
+                        <td>
+                            {% if item.product %}
+                                {{ item.product.name }}
+                            {% else %}
+                                Produit supprimé
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.variant %}
+                                {{ item.variant.name }}
+                            {% else %}
+                                Standard
+                            {% endif %}
+                        </td>
+                        <td class="text-right">{{ item.quantity }}</td>
+                        <td class="text-right">{{ item.price|number_format(2, ',', ' ') }} €</td>
+                        <td class="text-right">{{ (item.quantity * item.price)|number_format(2, ',', ' ') }} €</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th colspan="4" class="text-right">Total du panier :</th>
+                    <th class="text-right">{{ field.value|first.cart.total|number_format(2, ',', ' ') }} €</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% else %}
+    <span class="badge badge-secondary">Aucun article</span>
+{% endif %}
+
+<style>
+    .cart-items {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .cart-items .table {
+        width: 100%;
+        margin-bottom: 1rem;
+        color: #212529;
+        background-color: transparent;
+    }
+    .cart-items .table th,
+    .cart-items .table td {
+        padding: 0.75rem;
+        vertical-align: top;
+        border-top: 1px solid #dee2e6;
+    }
+    .cart-items .table thead th {
+        vertical-align: bottom;
+        border-bottom: 2px solid #dee2e6;
+    }
+    .cart-items .table tbody + tbody {
+        border-top: 2px solid #dee2e6;
+    }
+    .text-right {
+        text-align: right !important;
+    }
+    .badge {
+        display: inline-block;
+        padding: 0.25em 0.4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.25rem;
+    }
+    .badge-secondary {
+        color: #fff;
+        background-color: #6c757d;
+    }
+</style>

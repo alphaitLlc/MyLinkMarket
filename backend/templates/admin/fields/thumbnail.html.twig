@@ -1,0 +1,36 @@
+{% if value %}
+    <div class="image-thumbnail">
+        <img src="{{ asset(value) }}" 
+             alt="Thumbnail" 
+             class="img-fluid rounded"
+             style="max-width: 50px; max-height: 50px; object-fit: cover;">
+    </div>
+{% else %}
+    <div class="no-image">
+        <i class="fas fa-image"></i>
+    </div>
+{% endif %}
+
+<style>
+.image-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    color: #dee2e6;
+    font-size: 1.5rem;
+}
+</style>

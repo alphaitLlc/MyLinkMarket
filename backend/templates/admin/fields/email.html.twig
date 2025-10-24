@@ -1,0 +1,21 @@
+{% set val = field.value is defined ? field.value : (value is defined ? value : null) %}
+{% if val %}
+    <div class="d-flex align-items-center">
+        <div class="me-2">
+            <i class="fas fa-envelope text-muted"></i>
+        </div>
+        <div>
+            <div class="font-weight-medium">{{ val }}</div>
+            <small class="text-muted">
+                {% set verified = (entity is defined) and (entity.instance is defined) ? (entity.instance.isVerified ?? null) : null %}
+                {% if verified is same as(true) %}
+                    <i class="fas fa-check-circle text-success"></i> Vérifié
+                {% elseif verified is same as(false) %}
+                    <i class="fas fa-times-circle text-danger"></i> Non vérifié
+                {% endif %}
+            </small>
+        </div>
+    </div>
+{% else %}
+    <span class="text-muted">Non défini</span>
+{% endif %}

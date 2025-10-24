@@ -1,0 +1,86 @@
+{% if field.value is not empty %}
+    <div class="wishlist-items">
+        <h5>Articles dans cette liste ({{ field.value|length }})</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix</th>
+                        <th>Disponibilité</th>
+                        <th>Date d'ajout</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in field.value %}
+                        <tr>
+                            <td>
+                                {% if item.product %}
+                                    <strong>{{ item.product.name }}</strong>
+                                    {% if item.productVariant %}
+                                        <br>
+                                        <small class="text-muted">
+                                            Variante: {{ item.productVariant.name }}
+                                        </small>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">Produit supprimé</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.product %}
+                                    {% set price = item.productVariant ? item.productVariant.price : item.product.price %}
+                                    <span class="badge badge-success">
+                                        {{ price|number_format(2, ',', ' ') }} €
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if item.product and item.product.isActive %}
+                                    <span class="badge badge-success">Disponible</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Indisponible</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ item.createdAt|date('d/m/Y H:i') }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Cette liste est vide pour le moment.
+    </div>
+{% endif %}
+
+<style>
+    .wishlist-items {
+        margin-top: 1.5rem;
+    }
+    .wishlist-items h5 {
+        margin-bottom: 1rem;
+        color: #333;
+        font-weight: 600;
+    }
+    .table {
+        font-size: 0.9rem;
+    }
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+    .badge {
+        font-weight: 500;
+        padding: 0.35em 0.65em;
+    }
+    .alert {
+        margin-bottom: 0;
+    }
+</style>

@@ -1,0 +1,32 @@
+{% if value is iterable %}
+    {% for item in value %}
+        <span class="badge badge-light">{{ item }}</span>
+    {% else %}
+        <span class="badge badge-secondary">Aucun</span>
+    {% endfor %}
+{% elseif value is not null %}
+    <span class="badge badge-light">{{ value }}</span>
+{% else %}
+    <span class="badge badge-secondary">Non défini</span>
+{% endif %}
+
+<style>
+.badge {
+    font-size: 0.8em;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+    margin: 0.15em 0.1em;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+}
+.badge-light {
+    color: #495057;
+    background-color: #e9ecef;
+}
+.badge-secondary {
+    color: #fff;
+    background-color: #6c757d;
+}
+</style>

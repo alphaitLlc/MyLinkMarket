@@ -1,0 +1,43 @@
+{% set val = field.value is defined ? field.value : (value is defined ? value : null) %}
+{% if val %}
+    <div class="d-flex align-items-center">
+        <div class="avatar-sm mr-2 bg-soft-primary rounded">
+            <div class="avatar-title rounded font-size-14">
+                {{ (val|first)|upper }}
+            </div>
+        </div>
+        <div>
+            <h5 class="font-size-14 mb-0">{{ val }}</h5>
+        </div>
+    </div>
+{% else %}
+    <span class="text-muted">Non défini</span>
+{% endif %}
+
+<style>
+.avatar-sm {
+    height: 2rem;
+    width: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar-title {
+    color: #fff;
+    background-color: #3b5de7;
+    font-weight: 500;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.badge-soft-success {
+    color: #0acf97;
+    background-color: rgba(10, 207, 151, 0.18);
+    font-size: 75%;
+    font-weight: 400;
+    padding: 0.2em 0.4em;
+    border-radius: 0.25rem;
+}
+</style>

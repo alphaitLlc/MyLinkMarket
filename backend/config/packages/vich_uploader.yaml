@@ -1,0 +1,24 @@
+vich_uploader:
+    # Le driver de base de données à utiliser pour le bundle
+    db_driver: orm
+
+    # Configuration du stockage
+    storage: file_system
+
+    # Configuration des mappings
+    mappings:
+        # Le nom du mapping (peut être n'importe quel nom)
+        product_image:
+            # Répertoire de destination pour les fichiers téléversés
+            upload_destination: '%kernel.project_dir%/public/uploads/products'
+            
+            # Préfixe d'URI pour générer les URL des fichiers
+            uri_prefix: /uploads/products
+            
+            # Stratégie de nommage des fichiers
+            namer: Vich\UploaderBundle\Naming\OrignameNamer
+            
+            # Options supplémentaires
+            delete_on_update: true   # Supprimer l'ancien fichier lors d'une mise à jour
+            delete_on_remove: true   # Supprimer le fichier lors de la suppression de l'entité
+            inject_on_load: false    # Ne pas injecter le fichier dans l'entité lors du chargement

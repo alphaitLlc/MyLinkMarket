@@ -1,0 +1,57 @@
+{% if value is iterable and value|length > 0 %}
+    <div class="addresses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+        {% for address in value %}
+            <div class="card" style="border: 1px solid #e9ecef; border-radius: 0.25rem; overflow: hidden;">
+                <div class="card-header bg-light" style="padding: 0.5rem 1rem; border-bottom: 1px solid #e9ecef;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong>{{ address.type|default('Adresse') }}</strong>
+                        {% if address.isDefault %}
+                            <span class="badge bg-success" style="font-size: 0.65rem;">Par défaut</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 1rem;">
+                    <div class="address-details" style="font-size: 0.9rem; line-height: 1.5;">
+                        <div class="mb-1">
+                            <i class="fas fa-user me-1 text-muted"></i>
+                            {{ address.firstName }} {{ address.lastName|upper }}
+                        </div>
+                        {% if address.company %}
+                            <div class="mb-1">
+                                <i class="fas fa-building me-1 text-muted"></i>
+                                {{ address.company }}
+                            </div>
+                        {% endif %}
+                        <div class="mb-1">
+                            <i class="fas fa-map-marker-alt me-1 text-muted"></i>
+                            {{ address.addressLine1 }}
+                        </div>
+                        {% if address.addressLine2 %}
+                            <div class="mb-1">
+                                {{ address.addressLine2 }}
+                            </div>
+                        {% endif %}
+                        <div class="mb-1">
+                            {{ address.postalCode }} {{ address.city }}
+                        </div>
+                        <div class="mb-1">
+                            <i class="fas fa-flag me-1 text-muted"></i>
+                            {{ address.country|country_name }}
+                        </div>
+                        {% if address.phone %}
+                            <div class="mt-2">
+                                <i class="fas fa-phone me-1 text-muted"></i>
+                                {{ address.phone }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-light" style="margin-bottom: 0;">
+        <i class="fas fa-info-circle me-1"></i>
+        Aucune adresse enregistrée
+    </div>
+{% endif %}

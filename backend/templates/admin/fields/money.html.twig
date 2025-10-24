@@ -1,0 +1,28 @@
+{# Template personnalisé pour l'affichage des montants monétaires #}
+{% if value is not null %}
+    {% set value = value is iterable ? value|first : value %}
+    <span class="badge badge-success">
+        {{ value|number_format(2, ',', ' ') }} €
+    </span>
+{% else %}
+    <span class="badge badge-secondary">
+        N/A
+    </span>
+{% endif %}
+
+<style>
+    .badge {
+        font-size: 0.9em;
+        padding: 0.35em 0.65em;
+        font-weight: 600;
+        border-radius: 0.25rem;
+    }
+    .badge-success {
+        color: #fff;
+        background-color: #28a745;
+    }
+    .badge-secondary {
+        color: #fff;
+        background-color: #6c757d;
+    }
+</style>

@@ -1,0 +1,32 @@
+# Configuration d'EasyAdmin 4
+# Documentation : https://symfony.com/bundles/EasyAdminBundle/current/index.html
+
+easy_admin:
+    # Configuration du design
+    design:
+        brand_color: '#2d2d2d'
+        site_name: 'Administration LinkMarket'
+        favicon: 'favicon.ico'
+        form_theme: ['@EasyAdmin/crud/form_theme.html.twig']
+    
+    # Activer la découverte automatique des contrôleurs CRUD
+    discovery:
+        enabled: true
+    
+    # Configuration des vues
+    list:
+        max_results: 20
+        actions: ['edit', 'delete']
+    
+    # Configuration de la recherche
+    search:
+        title: 'Recherche avancée'
+    
+    # Configuration de la pagination
+    paginator:
+        fetch_join_collection: false
+    
+    # Configuration du cache
+    cache:
+        enabled: true
+        ttl: 900  # 15 minutes

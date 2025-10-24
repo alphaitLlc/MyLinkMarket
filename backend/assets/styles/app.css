@@ -1,0 +1,35 @@
+body {
+    background-color: skyblue;
+}
+
+/* Styles pour la galerie d'images dans l'admin */
+.field-collection-item {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.field-collection-item .form-group {
+    margin-bottom: 0;
+}
+
+.field-collection-item .btn-danger {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.collection-actions {
+    margin-bottom: 15px;
+}
+
+/* Amélioration de l'aperçu des images */
+.image-preview {
+    max-width: 100px;
+    max-height: 100px;
+    margin-top: 10px;
+    display: block;
+}

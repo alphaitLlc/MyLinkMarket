@@ -1,0 +1,21 @@
+# Routes d'authentification
+app_register:
+    path: /register
+    controller: App\Controller\RegistrationController::register
+    methods: [GET, POST]
+    defaults:
+        _public_access: true
+
+app_login:
+    path: /login
+    controller: App\Controller\AuthController::login
+    methods: [GET, POST]
+    defaults:
+        _public_access: true
+
+app_logout:
+    path: /logout
+    controller: App\Controller\AuthController::logout
+    methods: [GET, POST]
+    defaults:
+        _public_access: true

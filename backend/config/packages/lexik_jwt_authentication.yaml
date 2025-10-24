@@ -1,0 +1,37 @@
+# Configuration du bundle Lexik JWT Authentication
+lexik_jwt_authentication:
+    # Clé secrète pour signer les tokens JWT
+    secret_key: '%env(resolve:JWT_SECRET_KEY)%'
+    
+    # Clé publique pour vérifier les tokens JWT (optionnel, utilisé pour RS256)
+    public_key: '%env(resolve:JWT_PUBLIC_KEY)%'
+    
+    # Phrase secrète pour la clé privée (si utilisée)
+    pass_phrase: '%env(JWT_PASSPHRASE)%'
+    
+    # Durée de vie du token en secondes (1 heure par défaut)
+    token_ttl: 3600
+    
+    # En-tête HTTP utilisé pour l'authentification
+    token_extractors:
+        # Autoriser l'extraction du token depuis l'en-tête Authorization
+        authorization_header:
+            enabled: true
+            prefix:  Bearer
+            name:    Authorization
+        
+        # Autoriser l'extraction du token depuis un paramètre de requête
+        query_parameter:
+            enabled: true
+            name:    bearer
+    
+    # Configuration pour la génération de clés
+    # Utilisez la commande suivante pour générer les clés :
+    # php bin/console lexik:jwt:generate-keypair
+    # Les clés seront stockées dans config/jwt/private.pem et config/jwt/public.pem
+    
+    # Configuration pour l'API Platform
+    api_platform:
+        check_path: /api/login_check
+        username_path: email
+        password_path: password

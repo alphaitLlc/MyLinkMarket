@@ -1,0 +1,10 @@
+# API Platform routes
+api_platform:
+    resource: .
+    type: api_platform
+    prefix: /api
+    # Uncomment to disable the builtin API documentation
+    # methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD']
+    # defaults: { _api_respond: true }
+    # requirements:
+    #     _format: 'jsonld|json|html'
